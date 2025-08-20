@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Clock</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: blue;
+      font-family: Arial, sans-serif;
+    }
+
+    input {
+      font-size: 40px;
+      text-align: center;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      background:red;
+      color: lime;
+      box-shadow: 0 0 20px lime;
+      width: 280px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Clock Output as Input -->
+  <input type="text" id="clock" readonly>
+
+  <script>
+    function updateClock() {
+      let now = new Date();
+
+      let hours = now.getHours().toString().padStart(2, "0");
+      let minutes = now.getMinutes().toString().padStart(2, "0");
+      let seconds = now.getSeconds().toString().padStart(2, "0");
+
+      let ampm = hours >= 12 ? "PM" : "AM";
+
+      let time = `${hours}:${minutes}:${seconds} ${ampm}`;
+      document.getElementById("clock").value = time;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+</body>
+</html>
